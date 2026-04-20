@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 import io
 
-st.set_page_config(page_title="Image Enhancer", page_icon="🖼️", layout="wide")
+st.set_page_config(page_title="Image Enhancer", layout="wide")
 
 st.markdown("""
     <style>
@@ -13,8 +13,6 @@ st.markdown("""
     h1 { font-size: 2rem; }
     </style>
 """, unsafe_allow_html=True)
-
-# ── IMAGE PROCESSING FUNCTIONS (same logic as your original) ──
 
 def apply_grayscale(img):
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -199,14 +197,14 @@ def img_to_bytes(pil_img):
 
 # ── UI ──
 
-st.title("🖼️ Image Enhancer")
+st.title("Image Enhancer")
 st.markdown("Upload an image and use the controls in the sidebar to enhance it.")
 
 uploaded = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png", "bmp"])
 
 if uploaded:
     pil_orig = Image.open(uploaded).convert("RGB")
-    # Resize for performance
+
     MAX_SIZE = 900
     w, h = pil_orig.size
     scale = MAX_SIZE / max(w, h)
@@ -216,15 +214,15 @@ if uploaded:
 
     # ── SIDEBAR CONTROLS ──
     with st.sidebar:
-        st.header("⚙️ Controls")
+        st.header("Controls")
 
-        st.subheader("🎨 Filter")
+        st.subheader("Filter")
         selected_filter = st.selectbox("Filter", ["None", "Grayscale", "Sepia", "Negative", "Sharpen", "Cartoon"])
 
-        st.subheader("✨ Preset")
+        st.subheader("Preset")
         selected_preset = st.selectbox("Preset", ["None", "Warm", "Cool", "Vintage", "High Contrast"])
 
-        st.subheader("🔄 Transform")
+        st.subheader("Transform")
         col1, col2 = st.columns(2)
         rotation = st.session_state.get("rotation", 0)
         if col1.button("↺ Rotate Left"):
@@ -236,10 +234,10 @@ if uploaded:
         flip_h = st.checkbox("↔ Flip Horizontal")
         flip_v = st.checkbox("↕ Flip Vertical")
 
-        st.subheader("🌫️ Background")
+        st.subheader("Background")
         bg_blur = st.checkbox("Radial Background Blur")
 
-        st.subheader("💡 Tone")
+        st.subheader("Tone")
         exposure   = st.slider("Exposure (EV)",   -2.0, 2.0,  0.0, 0.05)
         highlights = st.slider("Highlights",      -1.0, 1.0,  0.0, 0.05)
         shadows    = st.slider("Shadows",         -1.0, 1.0,  0.0, 0.05)
@@ -248,7 +246,7 @@ if uploaded:
         tone_curve = st.slider("Tone Curve",      -1.0, 1.0,  0.0, 0.05)
         contrast   = st.slider("Contrast",         0.7, 1.6,  1.0, 0.05)
 
-        st.subheader("🌈 Color")
+        st.subheader("Color")
         hue        = st.slider("Hue Shift",      -45.0, 45.0, 0.0, 1.0)
         saturation = st.slider("Saturation",       0.0,  2.0,  1.0, 0.05)
         vibrance   = st.slider("Vibrance",        -1.0,  1.0,  0.0, 0.05)
@@ -291,11 +289,11 @@ if uploaded:
 
     # ── Download button ──
     st.download_button(
-        label="⬇️ Download Processed Image",
+        label="Download Processed Image",
         data=img_to_bytes(pil_result),
         file_name="enhanced_image.png",
         mime="image/png"
     )
 
 else:
-    st.info("👆 Upload an image to get started.")
+    st.info("Upload an image to get started.")
